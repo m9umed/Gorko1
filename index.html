@@ -1,145 +1,221 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mi</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محمد سالم | تحميل الفيديوهات</title>
 <style>
-:root{--bg:#14111f;--sf:#1f1b2e;--tx:#f4f0e8;--mu:#9a94ad;--ac:#6ee7c8;--ac2:#a78bfa;--rd:#ff6b81}
-*{box-sizing:border-box;margin:0;font-family:Tajawal,system-ui,sans-serif}
-body{background:var(--bg);color:var(--tx);max-width:480px;margin:auto;min-height:100vh;padding-bottom:64px}
-a,button,label{cursor:pointer}input,textarea,button{font:inherit;color:inherit}
-input,textarea{background:var(--sf);border:1px solid #3a3452;border-radius:10px;padding:10px;width:100%;margin:5px 0}
-button{background:var(--ac);color:#14111f;border:0;border-radius:10px;padding:9px 16px;font-weight:700}
-button.g{background:var(--sf);color:var(--tx);border:1px solid #3a3452}button.d{background:var(--rd);color:#fff}
-.logo{font-size:44px;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
-#au{padding:60px 24px;text-align:center}#au p{color:var(--mu);margin:10px 0}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:5}
-header .logo{font-size:28px}
-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:var(--sf);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-nav b{flex:1;text-align:center;padding:14px 0;font-size:20px;opacity:.5;cursor:pointer}nav b.on{opacity:1}
-.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-weight:800;color:#14111f;flex:none}
-.h{display:flex;align-items:center;gap:10px;padding:8px 12px}.sp{flex:1}
-.card{margin-bottom:18px}.card img,.card video{width:100%;max-height:560px;object-fit:cover;display:block;background:#000}
-.ac{padding:8px 12px;display:flex;gap:14px;align-items:center}.card p{padding:0 12px}
-.stl{display:flex;gap:12px;overflow-x:auto;padding:8px 12px}.stl div{text-align:center;font-size:12px;flex:none;cursor:pointer}
-.ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:inline-block}.ring .av{border:3px solid var(--bg);width:58px;height:58px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid img,.grid video{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
-.grid .t{aspect-ratio:1;background:var(--sf);padding:8px;font-size:13px;overflow:hidden;cursor:pointer}
-.pf{padding:14px}.pf .av{width:84px;height:84px;font-size:32px}.cnt{display:flex;gap:22px;margin:10px 0;text-align:center}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-#reels{height:calc(100vh - 56px);overflow-y:scroll;scroll-snap-type:y mandatory}
-.rl{height:calc(100vh - 56px);scroll-snap-align:start;position:relative;background:#000}
-.rl video{width:100%;height:100%;object-fit:cover}
-.rl .ov{position:absolute;bottom:14px;right:12px;left:70px;text-shadow:0 1px 4px #000}
-.rl .sd{position:absolute;bottom:20px;left:12px;display:flex;flex-direction:column;gap:18px;align-items:center;font-size:24px;text-shadow:0 1px 4px #000}
-.mdw{position:fixed;inset:0;background:#000c;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.md{background:var(--bg);width:100%;max-width:480px;max-height:85vh;overflow:auto;padding:16px;border-radius:18px 18px 0 0}
-.st-v{position:fixed;inset:0;background:#000;z-index:30;display:flex;align-items:center;justify-content:center}.st-v img,.st-v video{max-width:100%;max-height:100%}
-.st-v .tp{position:absolute;top:14px;right:14px;left:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.li{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer}.li small{color:var(--mu);display:block}
-.ch{display:flex;flex-direction:column;height:calc(100vh - 64px)}#ms{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
-.m{max-width:78%;padding:8px 12px;border-radius:16px;background:var(--sf);align-self:flex-start;word-break:break-word}.m.me{background:#2d6b5e;align-self:flex-end}
-.m img,.m video{max-width:100%;border-radius:10px;margin-bottom:4px}.m small{display:block;color:#ffffff99;font-size:11px;margin-top:2px}.m a{margin-inline-end:8px}
-.in{display:flex;gap:6px;padding:8px;align-items:center}.in input{margin:0}
-.ad{padding:14px}.tabs{display:flex;gap:6px;margin:12px 0}.tabs button{flex:1}
-.ar{background:var(--sf);border-radius:12px;padding:12px;margin-bottom:8px}.ar small{color:var(--mu);display:block;margin:2px 0}
-.big{font-size:38px;font-weight:800;color:var(--ac)}.e{text-align:center;color:var(--mu);padding:40px}
-</style></head><body>
-<div id="app"></div><div id="ov"></div>
+:root{--bg:#f4f6fb;--card:#fff;--text:#14182b;--muted:#6b7390;--line:#e3e7f2;--accent:#6c4cf5;--accent2:#00b8d9;--ok:#16a34a;--err:#dc2626;--shadow:0 8px 30px rgba(40,50,100,.10)}
+:root[data-theme="dark"]{--bg:#0d1020;--card:#171b30;--text:#eef0fb;--muted:#9aa2c4;--line:#262c4a;--shadow:0 8px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:110px;transition:.25s}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:900px;margin:auto}
+.brand{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:18px;margin-inline-start:8px}
+main{max-width:900px;margin:auto;padding:0 20px}
+.hero{text-align:center;padding:30px 0 20px}
+.hero h1{font-size:clamp(24px,5vw,38px);margin-bottom:10px}
+.hero p{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.row{display:flex;gap:8px}
+input[type=text],input[type=password],select{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--accent)}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:0 22px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+.opts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--muted);padding:10px 16px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--accent);color:#fff}
+.opts select{flex:0 0 auto;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.chip{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+#msg{margin-top:12px;font-size:14px;min-height:20px}
+#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
+.picker{display:grid;gap:8px;margin-top:12px}
+.picker button{display:flex;justify-content:space-between;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+details.set{margin-top:16px;color:var(--muted);font-size:13px}
+details.set summary{cursor:pointer}
+details.set input{margin-top:8px;direction:ltr;text-align:left}
+.note{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8}
+/* bottom bar */
+#bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.12);z-index:10;padding-bottom:env(safe-area-inset-bottom,0)}
+#barHead{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;cursor:pointer;max-width:900px;margin:auto;font-weight:700}
+#barHead small{color:var(--muted);font-weight:400}
+#list{max-height:0;overflow:auto;transition:max-height .3s;max-width:900px;margin:auto;padding:0 20px}
+#bar.open #list{max-height:45vh;padding-bottom:12px}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.item .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .st{color:var(--muted);font-size:12px;white-space:nowrap}
+.prog{height:6px;background:var(--bg);border-radius:9px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+.item.done .prog i{background:var(--ok)}.item.fail .prog i{background:var(--err)}
+.item a,.item button.x{font-size:12px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:none;margin-inline-start:8px}
+.empty{color:var(--muted);text-align:center;padding:14px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">محمد سالم</div>
+  <div><button class="icon-btn" id="theme" title="الوضع">🌙</button></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>حمّل الفيديوهات من أي موقع</h1>
+    <p>الصق رابط الفيديو واختر الجودة ثم حمّل</p>
+  </section>
+
+  <div class="box">
+    <div class="row">
+      <input type="text" id="url" placeholder="الصق رابط الفيديو هنا..." dir="ltr" autocomplete="off">
+      <button class="btn ghost" id="paste" type="button">لصق</button>
+    </div>
+    <div class="opts">
+      <div class="seg" id="mode"><button class="on" data-m="auto">فيديو</button><button data-m="audio">صوت فقط</button></div>
+      <select id="q">
+        <option value="1080">1080p</option><option value="720" selected>720p</option>
+        <option value="480">480p</option><option value="360">360p</option>
+        <option value="max">أعلى جودة</option>
+      </select>
+      <button class="btn" id="go" style="margin-inline-start:auto;padding:12px 26px">تحميل</button>
+    </div>
+    <div id="msg"></div>
+    <div class="picker" id="picker"></div>
+    <details class="set">
+      <summary>⚙ إعدادات الخادم (API)</summary>
+      <input type="text" id="api" placeholder="https://your-server.com/">
+      <input type="password" id="code" placeholder="رمز الدخول (إن كان مفعّلًا)">
+    </details>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <p class="note">حمّل فقط المحتوى الذي تملكه أو المسموح لك بتحميله، والتزم بشروط كل منصة وحقوق صاحب المحتوى.</p>
+</main>
+
+<div id="bar">
+  <div id="barHead"><span>⬇ التحميلات <small id="cnt">(0)</small></span><span id="arrow">▲</span></div>
+  <div id="list"></div>
+</div>
+
 <script>
-let T=localStorage.t,ME=null,poll=null,cur='home',adT=null;
-const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const api=async(a,d={})=>{try{const r=await(await fetch('/api',{method:'POST',body:JSON.stringify({a,t:T,...d})})).json();if(r.err){if(r.err=='auth'){logout();return null}alert(r.err);return null}return r}catch(e){alert('تعذّر الاتصال بالسيرفر');return null}};
-const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
-const av=u=>u.av?`<img class=av src="${u.av}">`:`<div class=av>${E(u.name[0]).toUpperCase()}</div>`;
-const med=p=>!p.media?'':p.mt=='v'?`<video src="${p.media}" controls playsinline></video>`:`<img src="${p.media}">`;
-const tm=t=>new Date(t*1000).toLocaleString('ar',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
-function modal(h){$('#ov').innerHTML=`<div class=mdw onclick="if(event.target==this)closeM()"><div class=md>${h}</div></div>`}
-function closeM(){$('#ov').innerHTML=''}
-function logout(){localStorage.removeItem('t');T=null;ME=null;clearInterval(poll);clearInterval(adT);authV()}
+const $=s=>document.querySelector(s);
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+// Theme
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀️':'🌙';store.set('theme',t)}
+setTheme(store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 
-/* ---------- auth ---------- */
-function authV(){$('#app').innerHTML=`<div id=au><div class=logo>Mi</div><p>شارك لحظاتك مع من تحب</p>
-<input id=un placeholder="اسم المستخدم" autocapitalize=off><input id=pw type=password placeholder="كلمة السر">
-<div class=row style="justify-content:center"><button onclick="go('login')">تسجيل الدخول</button><button class=g onclick="go('reg')">إنشاء حساب</button></div></div>`}
-async function go(a){const r=await api(a,{name:$('#un').value.trim(),pw:$('#pw').value});if(!r)return;T=r.t;localStorage.t=T;if(r.admin){adminV();return}ME=r.me;main()}
+// Platforms
+const PLAT=[['YouTube',/youtu\.?be/],['TikTok',/tiktok/],['Instagram',/instagram/],['Facebook',/facebook|fb\.watch/],['Twitter / X',/twitter|x\.com/],['Snapchat',/snapchat/],['Pinterest',/pinterest|pin\.it/],['Reddit',/reddit/],['Vimeo',/vimeo/],['SoundCloud',/soundcloud/]];
+const detect=u=>(PLAT.find(p=>p[1].test(u))||[])[0];
+function chips(u){
+  const d=detect(u);
+  $('#chips').innerHTML=PLAT.map(p=>`<span class="chip${p[0]===d?' on':''}">${p[0]}</span>`).join('');
+}
+chips('');
+$('#url').addEventListener('input',e=>chips(e.target.value));
 
-/* ---------- main shell ---------- */
-function main(){$('#app').innerHTML=`<header><div class=logo>Mi</div><a onclick="show('notifs')" style="font-size:22px">🔔</a></header><div id=v></div>
-<nav><b data-t=home onclick="show('home')">🏠</b><b data-t=search onclick="show('search')">🔍</b><b onclick="newM()">➕</b><b data-t=reels onclick="show('reels')">🎬</b><b data-t=chats onclick="show('chats')">💬</b><b data-t=me onclick="show('me')">👤</b></nav>`;show('home')}
-function show(t){cur=t;clearInterval(poll);document.querySelectorAll('nav b').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
-({home:homeV,search:searchV,reels:reelsV,chats:chatsV,me:()=>prof(ME.id),notifs:notifV})[t]()}
+// Settings
+$('#api').value=store.get('api',location.protocol.startsWith('http')?location.origin+'/':'');
+$('#api').onchange=e=>store.set('api',e.target.value.trim());
+$('#code').value=store.get('code','');
+$('#code').onchange=e=>store.set('code',e.target.value.trim());
 
-/* ---------- feed / stories / posts ---------- */
-const card=p=>`<div class=card><div class=h onclick="prof(${p.u})">${av(p)}<b>${E(p.name)}</b><span class=sp></span>${p.u==ME.id?`<a onclick="event.stopPropagation();editPost(${p.id})">✏️</a><a onclick="event.stopPropagation();delPost(${p.id})">🗑</a>`:''}</div>${med(p)}
-<div class=ac><a onclick="like(${p.id},this)">${p.liked?'❤️':'🤍'}</a><span>${p.likes}</span><a onclick="cmts(${p.id})">💬 ${p.cc}</a></div>${p.txt?`<p><b>${E(p.name)}</b> ${E(p.txt)}</p>`:''}</div>`;
-async function homeV(){const j=await api('feed');if(!j)return;const g={};j.stories.forEach(s=>(g[s.u]=g[s.u]||[]).unshift(s));window.SG=Object.values(g);
-V().innerHTML=`<div class=stl>${SG.map((x,i)=>`<div onclick="story(${i})"><span class=ring>${av(x[0])}</span><br>${E(x[0].name)}</div>`).join('')}</div>`+(j.posts.map(card).join('')||`<div class=e>لا توجد منشورات بعد.<br>تابع أشخاصاً أو انشر أول منشور لك.</div>`)}
-const V=()=>$('#v');
-async function like(id,el){const r=await api('like',{p:id});if(!r)return;el.textContent=r.liked?'❤️':'🤍';el.nextElementSibling.textContent=r.likes}
-async function delPost(id){if(confirm('حذف المنشور نهائياً؟')){await api('delpost',{id});show(cur)}}
-async function editPost(id){const t=prompt('عدّل النص:');if(t!==null){await api('editpost',{id,txt:t});show(cur)}}
-function story(i){const it=SG[i];let k=0;const w=document.createElement('div');w.className='st-v';
-const draw=()=>{const s=it[k];w.innerHTML=`${s.mt=='v'?`<video src="${s.media}" autoplay playsinline></video>`:`<img src="${s.media}">`}<div class=tp><span style="color:#fff">${E(s.name)} · ${tm(s.ts)}</span><span>${s.u==ME.id?`<button class=d id=sd>حذف</button> `:''}<button class=g id=sx>✕</button></span></div>`;
-$('#ov').appendChild(w);w.querySelector('#sx').onclick=()=>{w.remove();clearTimeout(tm_)};const d=w.querySelector('#sd');if(d)d.onclick=async()=>{await api('delpost',{id:s.id});w.remove();show('home')};
-w.onclick=e=>{if(e.target.tagName=='IMG'||e.target.tagName=='VIDEO'){clearTimeout(tm_);if(++k<it.length)draw();else w.remove()}};clearTimeout(tm_);tm_=setTimeout(()=>{if(++k<it.length)draw();else w.remove()},s.mt=='v'?15000:5000)};let tm_;draw()}
-async function cmts(p){const r=await api('cmts',{p});if(!r)return;modal(`<h3>التعليقات</h3>${r.c.map(c=>`<div class=li style="padding:6px 0">${av(c)}<div><b>${E(c.name)}</b> ${E(c.txt)}</div>${c.u==ME.id?`<a onclick="delC(${c.id},${p})">🗑</a>`:''}</div>`).join('')||'<div class=e>لا تعليقات</div>'}<div class=in><input id=ci placeholder="أضف تعليقاً..."><button onclick="addC(${p})">نشر</button></div>`)}
-async function addC(p){const t=$('#ci').value;if(t.trim()){await api('comment',{p,txt:t});cmts(p)}}
-async function delC(id,p){await api('delcmt',{id});cmts(p)}
+// Mode
+let mode='auto';
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  [...$('#mode').children].forEach(x=>x.classList.toggle('on',x===b));$('#q').style.display=mode==='audio'?'none':''};
 
-/* ---------- create ---------- */
-function newM(){modal(`<h3>إنشاء</h3><div class=row><button class=g onclick="K='post';$('#kd').textContent='منشور'">منشور</button><button class=g onclick="K='story';$('#kd').textContent='قصة'">قصة</button><button class=g onclick="K='reel';$('#kd').textContent='ريل (فيديو)'">ريل</button></div><p>النوع: <b id=kd>منشور</b></p>
-<input type=file id=nf accept="image/*,video/*"><textarea id=nt rows=3 placeholder="اكتب شيئاً... (يمكن نشر نص فقط)"></textarea><button onclick="publish()" id=pb>نشر</button>`);K='post'}
-let K='post';
-async function publish(){const f=$('#nf').files[0];if(f&&f.size>50e6)return alert('الملف أكبر من 50MB');if(K=='reel'&&(!f||!f.type.startsWith('video')))return alert('الريل يجب أن يكون فيديو');
-$('#pb').disabled=true;$('#pb').textContent='جارٍ الرفع...';const r=await api('new',{kind:K,media:f?await rd(f):'',txt:$('#nt').value});closeM();if(r)show(K=='reel'?'reels':'home')}
+// Paste
+$('#paste').onclick=async()=>{
+  try{const t=await navigator.clipboard.readText();$('#url').value=t;chips(t)}
+  catch(e){say('اسمح بالوصول للحافظة أو الصق الرابط يدويًا','err')}
+};
+function say(t,c=''){const m=$('#msg');m.textContent=t;m.className=c}
 
-/* ---------- reels ---------- */
-async function reelsV(){const j=await api('reels');if(!j)return;
-V().innerHTML=`<div id=reels>${j.posts.map(p=>`<div class=rl><video src="${p.media}" loop playsinline onclick="this.paused?this.play():this.pause()"></video><div class=ov><b onclick="prof(${p.u})">@${E(p.name)}</b><br>${E(p.txt)}</div><div class=sd><a onclick="like(${p.id},this)">${p.liked?'❤️':'🤍'}</a><span>${p.likes}</span><a onclick="cmts(${p.id})">💬</a><span>${p.cc}</span>${p.u==ME.id?`<a onclick="delPost(${p.id})">🗑</a>`:''}</div></div>`).join('')||'<div class=e>لا توجد ريلز بعد</div>'}</div>`;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.7});document.querySelectorAll('.rl').forEach(x=>io.observe(x))}
+// Downloads bar
+let items=store.get('items',[]).map(i=>i.state==='run'?{...i,state:'fail',text:'توقف'}:i);
+const bar=$('#bar');
+$('#barHead').onclick=()=>{bar.classList.toggle('open');$('#arrow').textContent=bar.classList.contains('open')?'▼':'▲'};
+function render(){
+  $('#cnt').textContent=`(${items.length})`;
+  $('#list').innerHTML=items.length?items.map(i=>`
+    <div class="item ${i.state==='done'?'done':i.state==='fail'?'fail':''}">
+      <div class="top"><span class="name" dir="auto">${esc(i.name)}</span>
+      <span class="st">${esc(i.text||'')}${i.state==='done'&&i.link?` <a href="${esc(i.link)}" target="_blank" rel="noopener">فتح</a>`:''}<button class="x" data-id="${i.id}">حذف</button></span></div>
+      <div class="prog"><i style="width:${i.pct||0}%"></i></div>
+    </div>`).join(''):'<div class="empty">لا توجد تحميلات بعد</div>';
+  store.set('items',items.slice(0,30));
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#list').onclick=e=>{const b=e.target.closest('.x');if(!b)return;items=items.filter(i=>i.id!=b.dataset.id);render()};
+render();
 
-/* ---------- search ---------- */
-function searchV(){V().innerHTML=`<div style="padding:0 14px"><input id=q placeholder="ابحث عن أصدقاء..." oninput="doS()"></div><div id=sr></div>`}
-async function doS(){const r=await api('search',{q:$('#q').value});if(r)$('#sr').innerHTML=r.us.map(u=>`<div class=li onclick="prof(${u.id})">${av(u)}<b>${E(u.name)}</b><span class=sp></span><small>${u.isf?'تتابعه':''}</small></div>`).join('')||'<div class=e>لا نتائج</div>'}
+// API call
+async function resolve(url){
+  let base=($('#api').value||'').trim();
+  if(!base)throw new Error('أدخل رابط الخادم في الإعدادات');
+  const body={url,downloadMode:mode,videoQuality:$('#q').value};
+  const r=await fetch(base,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json','X-Access-Code':($('#code').value||'').trim()},body:JSON.stringify(body)});
+  if(r.status===401){document.querySelector('details.set').open=true;throw new Error('الموقع محمي: أدخل رمز الدخول من الإعدادات');}
+  const d=await r.json().catch(()=>({}));
+  if(d.status==='error')throw new Error((d.error&&d.error.code)||'تعذر استخراج الفيديو');
+  if(!['tunnel','redirect','picker','stream'].includes(d.status))throw new Error('رد غير متوقع من الخادم');
+  return d;
+}
 
-/* ---------- profile ---------- */
-async function prof(id){const r=await api('profile',{id});if(!r)return;clearInterval(poll);const u=r.u,me=u.id==ME.id;
-V().innerHTML=`<div class=pf><div class=h style="padding:0;gap:16px">${av(u)}<div class=cnt style="margin:0"><div><b>${r.posts.length}</b><br>منشور</div><div><b>${r.fers}</b><br>متابع</div><div><b>${r.fing}</b><br>يتابع</div></div></div>
-<h3 style="margin-top:8px">${E(u.name)}</h3><p>${E(u.bio)}</p><div class=row>${me?`<button onclick="editProf()">تعديل الملف</button><button class=g onclick="lists()">المحظورون والمحصورون</button><button class=g onclick="logout()">خروج</button>`:
-`<button onclick="act('follow',${u.id})">${r.isf?'إلغاء المتابعة':'متابعة'}</button><button class=g onclick="chat(${u.id},'${E(u.name)}')">رسالة</button><button class=g onclick="act('restrict',${u.id})">${r.isr?'إلغاء التقييد':'تقييد'}</button><button class=d onclick="act('block',${u.id})">${r.isb?'إلغاء الحظر':'حظر'}</button>`}</div></div>
-<div class=grid>${r.posts.map(p=>p.mt=='v'?`<video src="${p.media}" onclick="one(${p.id})"></video>`:p.media?`<img src="${p.media}" onclick="one(${p.id})">`:`<div class=t onclick="one(${p.id})">${E(p.txt)}</div>`).join('')}</div>`;window.PP=r.posts}
-async function act(a,id){await api(a,{id});prof(id)}
-function one(id){const p=PP.find(x=>x.id==id);modal(card(p))}
-function editProf(){modal(`<h3>تعديل الملف الشخصي</h3><input type=file id=ef accept="image/*"><input id=en value="${E(ME.name)}"><textarea id=eb rows=3 placeholder="نبذة عنك"></textarea><button onclick="saveProf()">حفظ</button>`);api('profile',{id:ME.id}).then(r=>r&&($('#eb').value=r.u.bio))}
-async function saveProf(){const f=$('#ef').files[0],r=await api('editprofile',{name:$('#en').value,bio:$('#eb').value,av:f?await rd(f):''});if(r){ME=r.me;closeM();prof(ME.id)}}
-async function lists(){const r=await api('lists');const f=a=>a.map(u=>`<div class=li onclick="closeM();prof(${u.id})">${av(u)}<b>${E(u.name)}</b></div>`).join('')||'<div class=e>لا أحد</div>';modal(`<h3>الأشخاص المحظورون</h3>${f(r.bl)}<h3>الأشخاص المحصورون</h3>${f(r.rs)}`)}
+// Download with progress
+async function startDownload(link,name){
+  const it={id:Date.now()+Math.random(),name,state:'run',pct:0,text:'جارٍ التحميل...',link};
+  items.unshift(it);render();bar.classList.add('open');$('#arrow').textContent='▼';
+  try{
+    const r=await fetch(link);
+    if(!r.ok)throw new Error('http');
+    const total=+r.headers.get('content-length')||0;
+    const rd=r.body.getReader();const parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+      if(total){it.pct=Math.round(got/total*100);it.text=it.pct+'%'}else it.text=(got/1048576).toFixed(1)+' MB';render()}
+    const blob=new Blob(parts);const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+    it.state='done';it.pct=100;it.text='اكتمل ✓';
+  }catch(e){
+    // fallback: open direct link (browser handles download)
+    window.open(link,'_blank','noopener');
+    it.state='done';it.pct=100;it.text='فُتح الرابط للتحميل';
+  }
+  render();
+}
 
-/* ---------- notifications ---------- */
-async function notifV(){const r=await api('notifs');V().innerHTML=`<h3 style="padding:0 14px">الإشعارات</h3>`+(r.n.map(n=>`<div class=li><div>${E(n.txt)}<small>${tm(n.ts)}</small></div></div>`).join('')||'<div class=e>لا إشعارات</div>')}
-
-/* ---------- chats ---------- */
-async function chatsV(){const r=await api('chats');V().innerHTML=`<div style="padding:0 14px"><h3>الرسائل</h3><p style="color:var(--mu)">للبدء بمحادثة جديدة ابحث عن شخص وافتح ملفه.</p></div>`+(r.chats.map(c=>`<div class=li onclick="chat(${c.id},'${E(c.name)}')">${av(c)}<div><b>${E(c.name)}</b><small>${E(c.last)}</small></div></div>`).join('')||'<div class=e>لا محادثات</div>')}
-let lastS='';
-function chat(o,name){clearInterval(poll);lastS='';V().innerHTML=`<div class=ch><div class=h><a onclick="show('chats')">➡️ رجوع</a><b onclick="prof(${o})">${name}</b><span class=sp></span><a onclick="delChat(${o})">🗑 حذف المحادثة</a></div><div id=ms></div><div class=in><label>📎<input type=file hidden id=cf accept="image/*,video/*" onchange="send(${o})"></label><input id=ct placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send(${o})"><button onclick="send(${o})">إرسال</button></div></div>`;loadM(o);poll=setInterval(()=>loadM(o),3000)}
-async function loadM(o){const r=await fetch('/api',{method:'POST',body:JSON.stringify({a:'msgs',t:T,o})}).then(x=>x.json()).catch(()=>null);if(!r||!r.m)return;const s=JSON.stringify(r.m);if(s==lastS)return;lastS=s;const b=$('#ms');if(!b)return;
-b.innerHTML=r.m.map(m=>{const me=m.f==ME.id;return `<div class="m${me?' me':''}">${m.media?(m.mt=='v'?`<video src="${m.media}" controls playsinline></video>`:`<img src="${m.media}">`):''}${E(m.txt)}<small>${me?`<a onclick="edM(${m.id},${o})">✏️</a><a onclick="dlM(${m.id},${o})">🗑</a>`:''}${tm(m.ts)}${m.edited?' · معدّلة':''}</small></div>`}).join('');b.scrollTop=b.scrollHeight}
-async function send(o){const f=$('#cf').files[0],t=$('#ct').value;if(!f&&!t.trim())return;$('#ct').value='';const r=await api('send',{o,txt:t,media:f?await rd(f):''});$('#cf').value='';lastS='';if(r)loadM(o)}
-async function edM(id,o){const t=prompt('عدّل الرسالة:');if(t!==null){await api('editmsg',{id,txt:t});lastS='';loadM(o)}}
-async function dlM(id,o){if(confirm('حذف الرسالة لدى الجميع؟')){await api('delmsg',{id});lastS='';loadM(o)}}
-async function delChat(o){if(confirm('حذف المحادثة من عندك؟')){await api('delchat',{o});show('chats')}}
-
-/* ---------- developer panel ---------- */
-let AT='acc',AD=null;
-async function adminV(){$('#app').innerHTML=`<div class=ad><div class=h style="padding:0"><div class=logo style="font-size:30px">Mi · لوحة التحكم</div><span class=sp></span><button class=g onclick="logout()">خروج</button></div>
-<div class=tabs><button onclick="AT='acc';adR()">إدارة الحسابات</button><button onclick="AT='frz';adR()">الحسابات المجمّدة</button><button onclick="AT='st';adR()">الإحصائيات</button></div><div id=ab></div></div>`;await adL();clearInterval(adT);adT=setInterval(adL,5000)}
-async function adL(){const r=await api('adm');if(r){AD=r;adR()}}
-function adR(){if(!AD||!$('#ab'))return;const us=AD.users,d=t=>t?new Date(t*1000).toLocaleString('ar'):'-';
-if(AT=='st')$('#ab').innerHTML=`<div class=ar><div class=big>${AD.online}</div>مستخدم نشط الآن</div><div class=ar><div class=big>${AD.total}</div>حساب تم إنشاؤه</div>`;
-else{const l=us.filter(u=>AT=='frz'?u.frozen:true);$('#ab').innerHTML=(AT=='acc'?`<p style="color:var(--mu)">عدد الحسابات: ${us.length}</p>`:'')+(l.map(u=>`<div class=ar><b>${E(u.name)}</b> ${u.frozen?'🧊':''}<small>تاريخ الإنشاء: ${d(u.created)}</small><small>آخر دخول: ${d(u.last)}</small><div class=row>${u.frozen?`<button onclick="adA('freeze',${u.id},0)">فك التجميد</button>`:`<button class=g onclick="adA('freeze',${u.id},1)">تجميد</button>`}<button class=d onclick="if(confirm('حذف نهائي لا رجعة فيه؟'))adA('deluser',${u.id})">حذف نهائي</button></div></div>`).join('')||'<div class=e>لا حسابات</div>')}}
-async function adA(a,id,v){await api(a,{id,v});adL()}
-
-/* ---------- start ---------- */
-(async()=>{if(!T)return authV();const r=await api('me');if(!r)return;if(r.admin)adminV();else{ME=r.me;main()}})();
-</script></body></html>
-           
+// Main action
+$('#go').onclick=async()=>{
+  const url=$('#url').value.trim();$('#picker').innerHTML='';
+  if(!/^https?:\/\/\S+\.\S+/i.test(url))return say('الصق رابطًا صحيحًا يبدأ بـ http','err');
+  const b=$('#go');b.disabled=true;say('جارٍ البحث عن الفيديو...');
+  try{
+    const d=await resolve(url);
+    const p=detect(url)||'video';
+    const ext=mode==='audio'?'mp3':'mp4';
+    if(d.status==='picker'){
+      say('اختر العنصر المطلوب:','ok');
+      $('#picker').innerHTML=(d.picker||[]).map((x,i)=>`<button data-u="${esc(x.url)}"><span>${esc(x.type||'عنصر')} ${i+1}</span><span>تحميل ⬇</span></button>`).join('');
+      $('#picker').onclick=e=>{const k=e.target.closest('button');if(k)startDownload(k.dataset.u,`${p}-${Date.now()}.${ext}`)};
+    }else{
+      say('تم العثور على الفيديو ✓','ok');
+      startDownload(d.url,d.filename||`${p}-${Date.now()}.${ext}`);
+    }
+  }catch(e){say(e.message==='Failed to fetch'?'تعذر الاتصال بالخادم. تأكد من رابط الـ API في الإعدادات.':e.message,'err')}
+  b.disabled=false;
+};
+$('#url').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+</script>
+</body>
+               </html>
+                 
