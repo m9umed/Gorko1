@@ -3,18 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>محمد سالم | تحميل الفيديوهات</title>
+<title>SNABTOB | بحث وتحميل الفيديوهات</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#14182b;--muted:#6b7390;--line:#e3e7f2;--accent:#6c4cf5;--accent2:#00b8d9;--ok:#16a34a;--err:#dc2626;--shadow:0 8px 30px rgba(40,50,100,.10)}
 :root[data-theme="dark"]{--bg:#0d1020;--card:#171b30;--text:#eef0fb;--muted:#9aa2c4;--line:#262c4a;--shadow:0 8px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:110px;transition:.25s}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:92px;transition:.25s}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:900px;margin:auto}
-.brand{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-weight:900;font-size:22px;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:18px;margin-inline-start:8px}
 main{max-width:900px;margin:auto;padding:0 20px}
-.hero{text-align:center;padding:30px 0 20px}
-.hero h1{font-size:clamp(24px,5vw,38px);margin-bottom:10px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.hero{text-align:center;padding:24px 0 18px}
+.hero h1{font-size:clamp(24px,5vw,36px);margin-bottom:8px}
 .hero p{color:var(--muted)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
 .row{display:flex;gap:8px}
@@ -35,70 +37,104 @@ input:focus,select:focus{border-color:var(--accent)}
 #msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
 .picker{display:grid;gap:8px;margin-top:12px}
 .picker button{display:flex;justify-content:space-between;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.results{display:grid;gap:10px;margin-top:14px}
+.res-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.res-thumb{width:118px;height:68px;border-radius:10px;object-fit:cover;background:var(--bg);flex-shrink:0}
+.res-meta{flex:1;min-width:0}
+.res-title{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.res-sub{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.res-dl{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0}
 details.set{margin-top:16px;color:var(--muted);font-size:13px}
 details.set summary{cursor:pointer}
 details.set input{margin-top:8px;direction:ltr;text-align:left}
-.note{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8}
-/* bottom bar */
-#bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.12);z-index:10;padding-bottom:env(safe-area-inset-bottom,0)}
-#barHead{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;cursor:pointer;max-width:900px;margin:auto;font-weight:700}
-#barHead small{color:var(--muted);font-weight:400}
-#list{max-height:0;overflow:auto;transition:max-height .3s;max-width:900px;margin:auto;padding:0 20px}
-#bar.open #list{max-height:45vh;padding-bottom:12px}
-.item{padding:10px 0;border-top:1px solid var(--line)}
+.note{margin-top:20px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8}
+.dl-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
+.dl-head h2{font-size:20px}
+.clear-btn{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .item .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.item .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .st{color:var(--muted);font-size:12px;white-space:nowrap}
 .prog{height:6px;background:var(--bg);border-radius:9px;margin-top:8px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
 .item.done .prog i{background:var(--ok)}.item.fail .prog i{background:var(--err)}
 .item a,.item button.x{font-size:12px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:none;margin-inline-start:8px}
-.empty{color:var(--muted);text-align:center;padding:14px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:28px 14px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+/* bottom nav bar */
+#bottomNav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.12);z-index:20;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav-inner{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:auto}
+.nav-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;background:none;border:0;color:var(--muted);font-size:15px;font-weight:700;cursor:pointer;position:relative;transition:.2s}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active::after{content:"";position:absolute;top:0;inset-inline:20%;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.badge{background:var(--accent);color:#fff;font-size:11px;padding:2px 7px;border-radius:99px}
+@media(max-width:520px){.res-thumb{width:92px;height:56px}.res-dl{padding:8px 10px;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">محمد سالم</div>
+  <div class="brand">SNABTOB</div>
   <div><button class="icon-btn" id="theme" title="الوضع">🌙</button></div>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>حمّل الفيديوهات من أي موقع</h1>
-    <p>الصق رابط الفيديو واختر الجودة ثم حمّل</p>
+  <!-- تبويب البحث -->
+  <section class="tab-panel active" id="panel-search">
+    <div class="hero">
+      <h1>SNABTOB</h1>
+      <p>ابحث في يوتيوب بالكتابة أو الصق رابط الفيديو مباشرة للتحميل</p>
+    </div>
+
+    <div class="box">
+      <div class="row">
+        <input type="text" id="url" placeholder="اكتب اسم فيديو للبحث أو الصق الرابط هنا..." dir="auto" autocomplete="off">
+        <button class="btn ghost" id="paste" type="button">لصق</button>
+      </div>
+      <div class="opts">
+        <div class="seg" id="mode"><button class="on" data-m="auto">فيديو</button><button data-m="audio">صوت فقط</button></div>
+        <select id="q">
+          <option value="1080">1080p</option><option value="720" selected>720p</option>
+          <option value="480">480p</option><option value="360">360p</option>
+          <option value="max">أعلى جودة</option>
+        </select>
+        <button class="btn" id="go" style="margin-inline-start:auto;padding:12px 26px">بحث / تحميل</button>
+      </div>
+      <div id="msg"></div>
+      <div class="picker" id="picker"></div>
+      <details class="set">
+        <summary>⚙ إعدادات الخادم (API)</summary>
+        <input type="text" id="api" placeholder="https://your-server.com/">
+        <input type="password" id="code" placeholder="رمز الدخول (إن كان مفعّلًا)">
+      </details>
+    </div>
+
+    <div class="results" id="results"></div>
+    <div class="chips" id="chips"></div>
+    <p class="note">حمّل فقط المحتوى الذي تملكه أو المسموح لك بتحميله، والتزم بشروط كل منصة وحقوق صاحب المحتوى.</p>
   </section>
 
-  <div class="box">
-    <div class="row">
-      <input type="text" id="url" placeholder="الصق رابط الفيديو هنا..." dir="ltr" autocomplete="off">
-      <button class="btn ghost" id="paste" type="button">لصق</button>
+  <!-- تبويب عمليات التنزيل -->
+  <section class="tab-panel" id="panel-downloads">
+    <div class="dl-head">
+      <h2>عمليات التنزيل</h2>
+      <button class="clear-btn" id="clearDone" type="button">مسح الكل</button>
     </div>
-    <div class="opts">
-      <div class="seg" id="mode"><button class="on" data-m="auto">فيديو</button><button data-m="audio">صوت فقط</button></div>
-      <select id="q">
-        <option value="1080">1080p</option><option value="720" selected>720p</option>
-        <option value="480">480p</option><option value="360">360p</option>
-        <option value="max">أعلى جودة</option>
-      </select>
-      <button class="btn" id="go" style="margin-inline-start:auto;padding:12px 26px">تحميل</button>
-    </div>
-    <div id="msg"></div>
-    <div class="picker" id="picker"></div>
-    <details class="set">
-      <summary>⚙ إعدادات الخادم (API)</summary>
-      <input type="text" id="api" placeholder="https://your-server.com/">
-      <input type="password" id="code" placeholder="رمز الدخول (إن كان مفعّلًا)">
-    </details>
-  </div>
-
-  <div class="chips" id="chips"></div>
-  <p class="note">حمّل فقط المحتوى الذي تملكه أو المسموح لك بتحميله، والتزم بشروط كل منصة وحقوق صاحب المحتوى.</p>
+    <div id="list"></div>
+  </section>
 </main>
 
-<div id="bar">
-  <div id="barHead"><span>⬇ التحميلات <small id="cnt">(0)</small></span><span id="arrow">▲</span></div>
-  <div id="list"></div>
-</div>
+<nav id="bottomNav" aria-label="التنقل السفلي">
+  <div class="nav-inner">
+    <button class="nav-btn active" id="navSearch" data-tab="search" type="button">
+      <span>🔍</span>
+      <span>البحث</span>
+    </button>
+    <button class="nav-btn" id="navDownloads" data-tab="downloads" type="button">
+      <span>⬇</span>
+      <span>عمليات التنزيل</span>
+      <span class="badge" id="cnt">0</span>
+    </button>
+  </div>
+</nav>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -106,15 +142,34 @@ const store={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
+
 // Theme
 const root=document.documentElement;
 function setTheme(t){root.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀️':'🌙';store.set('theme',t)}
 setTheme(store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 
+// Bottom navigation tabs
+function switchTab(tab){
+  const isSearch=tab==='search';
+  $('#panel-search').classList.toggle('active',isSearch);
+  $('#panel-downloads').classList.toggle('active',!isSearch);
+  $('#navSearch').classList.toggle('active',isSearch);
+  $('#navDownloads').classList.toggle('active',!isSearch);
+}
+$('#navSearch').onclick=()=>switchTab('search');
+$('#navDownloads').onclick=()=>switchTab('downloads');
+
 // Platforms
 const PLAT=[['YouTube',/youtu\.?be/],['TikTok',/tiktok/],['Instagram',/instagram/],['Facebook',/facebook|fb\.watch/],['Twitter / X',/twitter|x\.com/],['Snapchat',/snapchat/],['Pinterest',/pinterest|pin\.it/],['Reddit',/reddit/],['Vimeo',/vimeo/],['SoundCloud',/soundcloud/]];
 const detect=u=>(PLAT.find(p=>p[1].test(u))||[])[0];
+const looksLikeUrl=v=>/^https?:\/\/\S+\.\S+/i.test(v)||/^(www\.|youtu\.?be\/|vm\.tiktok\.com\/|vt\.tiktok\.com\/|fb\.watch\/|pin\.it\/)/i.test(v);
+function normalizeInput(v){
+  const s=v.trim();
+  if(/^https?:\/\//i.test(s))return s;
+  if(/^(www\.|youtu\.?be\/|vm\.tiktok\.com\/|vt\.tiktok\.com\/|fb\.watch\/|pin\.it\/)/i.test(s))return 'https://'+s;
+  return s;
+}
 function chips(u){
   const d=detect(u);
   $('#chips').innerHTML=PLAT.map(p=>`<span class="chip${p[0]===d?' on':''}">${p[0]}</span>`).join('');
@@ -130,51 +185,58 @@ $('#code').onchange=e=>store.set('code',e.target.value.trim());
 
 // Mode
 let mode='auto';
-$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
-  [...$('#mode').children].forEach(x=>x.classList.toggle('on',x===b));$('#q').style.display=mode==='audio'?'none':''};
+$('#mode').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  mode=b.dataset.m;
+  [...$('#mode').children].forEach(x=>x.classList.toggle('on',x===b));
+  $('#q').style.display=mode==='audio'?'none':'';
+};
 
 // Paste
 $('#paste').onclick=async()=>{
   try{const t=await navigator.clipboard.readText();$('#url').value=t;chips(t)}
-  catch(e){say('اسمح بالوصول للحافظة أو الصق الرابط يدويًا','err')}
+  catch(e){say('اسمح بالوصول للحافظة أو اكتب/الصق يدويًا','err')}
 };
 function say(t,c=''){const m=$('#msg');m.textContent=t;m.className=c}
 
-// Downloads bar
+// Downloads list
 let items=store.get('items',[]).map(i=>i.state==='run'?{...i,state:'fail',text:'توقف'}:i);
-const bar=$('#bar');
-$('#barHead').onclick=()=>{bar.classList.toggle('open');$('#arrow').textContent=bar.classList.contains('open')?'▼':'▲'};
 function render(){
-  $('#cnt').textContent=`(${items.length})`;
+  $('#cnt').textContent=items.length;
   $('#list').innerHTML=items.length?items.map(i=>`
     <div class="item ${i.state==='done'?'done':i.state==='fail'?'fail':''}">
       <div class="top"><span class="name" dir="auto">${esc(i.name)}</span>
       <span class="st">${esc(i.text||'')}${i.state==='done'&&i.link?` <a href="${esc(i.link)}" target="_blank" rel="noopener">فتح</a>`:''}<button class="x" data-id="${i.id}">حذف</button></span></div>
       <div class="prog"><i style="width:${i.pct||0}%"></i></div>
-    </div>`).join(''):'<div class="empty">لا توجد تحميلات بعد</div>';
+    </div>`).join(''):'<div class="empty">لا توجد عمليات تنزيل حالياً</div>';
   store.set('items',items.slice(0,30));
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#list').onclick=e=>{const b=e.target.closest('.x');if(!b)return;items=items.filter(i=>i.id!=b.dataset.id);render()};
+$('#clearDone').onclick=()=>{items=[];render()};
 render();
 
 // API call
-async function resolve(url){
+async function sendQuery(payload){
   let base=($('#api').value||'').trim();
   if(!base)throw new Error('أدخل رابط الخادم في الإعدادات');
-  const body={url,downloadMode:mode,videoQuality:$('#q').value};
-  const r=await fetch(base,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json','X-Access-Code':($('#code').value||'').trim()},body:JSON.stringify(body)});
+  const r=await fetch(base,{
+    method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/json','X-Access-Code':($('#code').value||'').trim()},
+    body:JSON.stringify(payload)
+  });
   if(r.status===401){document.querySelector('details.set').open=true;throw new Error('الموقع محمي: أدخل رمز الدخول من الإعدادات');}
   const d=await r.json().catch(()=>({}));
-  if(d.status==='error')throw new Error((d.error&&d.error.code)||'تعذر استخراج الفيديو');
-  if(!['tunnel','redirect','picker','stream'].includes(d.status))throw new Error('رد غير متوقع من الخادم');
+  if(d.status==='error')throw new Error((d.error&&d.error.code)||'تعذر تنفيذ الطلب');
+  if(!['tunnel','redirect','picker','stream','search'].includes(d.status))throw new Error('رد غير متوقع من الخادم');
   return d;
 }
 
 // Download with progress
 async function startDownload(link,name){
-  const it={id:Date.now()+Math.random(),name,state:'run',pct:0,text:'جارٍ التحميل...',link};
-  items.unshift(it);render();bar.classList.add('open');$('#arrow').textContent='▼';
+  const it={id:Date.now()+Math.random(),name,state:'run',pct:0,text:'جارٍ التنزيل...',link};
+  items.unshift(it);render();switchTab('downloads');
   try{
     const r=await fetch(link);
     if(!r.ok)throw new Error('http');
@@ -187,35 +249,77 @@ async function startDownload(link,name){
     setTimeout(()=>URL.revokeObjectURL(a.href),20000);
     it.state='done';it.pct=100;it.text='اكتمل ✓';
   }catch(e){
-    // fallback: open direct link (browser handles download)
     window.open(link,'_blank','noopener');
-    it.state='done';it.pct=100;it.text='فُتح الرابط للتحميل';
+    it.state='done';it.pct=100;it.text='فُتح الرابط للتنزيل';
   }
   render();
 }
 
+function renderSearchResults(list){
+  $('#results').innerHTML=list.map((v,idx)=>`
+    <div class="res-card">
+      ${v.thumbnail?`<img class="res-thumb" src="${esc(v.thumbnail)}" alt="" loading="lazy">`:`<div class="res-thumb"></div>`}
+      <div class="res-meta">
+        <div class="res-title" dir="auto">${esc(v.title)}</div>
+        <div class="res-sub">
+          ${v.channel?`<span>${esc(v.channel)}</span>`:''}
+          ${v.duration?`<span>⏱ ${esc(v.duration)}</span>`:''}
+        </div>
+      </div>
+      <button class="res-dl" type="button" data-idx="${idx}">تحميل</button>
+    </div>`).join('');
+  $('#results').onclick=async e=>{
+    const btn=e.target.closest('.res-dl');
+    if(!btn)return;
+    const item=list[+btn.dataset.idx];
+    if(!item)return;
+    btn.disabled=true;
+    say('جارٍ تجهيز الفيديو المختار...','ok');
+    try{
+      const d=await sendQuery({url:item.url,downloadMode:mode,videoQuality:$('#q').value});
+      const ext=mode==='audio'?'mp3':'mp4';
+      startDownload(d.url,d.filename||`${safeFile(item.title)||'video'}.${ext}`);
+      say('تمت إضافة الفيديو إلى عمليات التنزيل ✓','ok');
+    }catch(err){
+      say(err.message,'err');
+    }finally{
+      btn.disabled=false;
+    }
+  };
+}
+const safeFile=s=>String(s||'').replace(/[\\/:*?"<>|\r\n]+/g,' ').trim().slice(0,100);
+
 // Main action
 $('#go').onclick=async()=>{
-  const url=$('#url').value.trim();$('#picker').innerHTML='';
-  if(!/^https?:\/\/\S+\.\S+/i.test(url))return say('الصق رابطًا صحيحًا يبدأ بـ http','err');
-  const b=$('#go');b.disabled=true;say('جارٍ البحث عن الفيديو...');
+  const raw=$('#url').value.trim();
+  $('#picker').innerHTML='';
+  $('#results').innerHTML='';
+  if(!raw)return say('اكتب كلمة بحث أو الصق رابطًا أولًا','err');
+  const val=normalizeInput(raw);
+  const isLink=looksLikeUrl(val);
+  const b=$('#go');b.disabled=true;
+  say(isLink?'جارٍ تجهيز الرابط...':'جارٍ البحث في يوتيوب...');
   try{
-    const d=await resolve(url);
-    const p=detect(url)||'video';
-    const ext=mode==='audio'?'mp3':'mp4';
-    if(d.status==='picker'){
+    const d=await sendQuery({url:val,downloadMode:mode,videoQuality:$('#q').value});
+    if(d.status==='search'){
+      const arr=d.results||[];
+      say(`تم العثور على ${arr.length} نتيجة — اختر ما تريد تحميله:`,'ok');
+      renderSearchResults(arr);
+    }else if(d.status==='picker'){
       say('اختر العنصر المطلوب:','ok');
       $('#picker').innerHTML=(d.picker||[]).map((x,i)=>`<button data-u="${esc(x.url)}"><span>${esc(x.type||'عنصر')} ${i+1}</span><span>تحميل ⬇</span></button>`).join('');
-      $('#picker').onclick=e=>{const k=e.target.closest('button');if(k)startDownload(k.dataset.u,`${p}-${Date.now()}.${ext}`)};
+      $('#picker').onclick=e=>{const k=e.target.closest('button');if(k)startDownload(k.dataset.u,`${detect(val)||'video'}-${Date.now()}.${mode==='audio'?'mp3':'mp4'}`)};
     }else{
       say('تم العثور على الفيديو ✓','ok');
-      startDownload(d.url,d.filename||`${p}-${Date.now()}.${ext}`);
+      startDownload(d.url,d.filename||`${detect(val)||'video'}-${Date.now()}.${mode==='audio'?'mp3':'mp4'}`);
     }
-  }catch(e){say(e.message==='Failed to fetch'?'تعذر الاتصال بالخادم. تأكد من رابط الـ API في الإعدادات.':e.message,'err')}
+  }catch(e){
+    say(e.message==='Failed to fetch'?'تعذر الاتصال بالخادم. تأكد من رابط الـ API في الإعدادات.':e.message,'err');
+  }
   b.disabled=false;
 };
 $('#url').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 </script>
 </body>
-               </html>
-                 
+  </html>
+  
