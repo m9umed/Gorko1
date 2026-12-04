@@ -8,22 +8,26 @@
 :root{--bg:#f4f6fb;--card:#fff;--text:#14182b;--muted:#6b7390;--line:#e3e7f2;--accent:#6c4cf5;--accent2:#00b8d9;--ok:#16a34a;--err:#dc2626;--shadow:0 8px 30px rgba(40,50,100,.10)}
 :root[data-theme="dark"]{--bg:#0d1020;--card:#171b30;--text:#eef0fb;--muted:#9aa2c4;--line:#262c4a;--shadow:0 8px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:92px;transition:.25s}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:96px;transition:.25s}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:900px;margin:auto}
 .brand{font-weight:900;font-size:22px;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:18px;margin-inline-start:8px}
+.head-actions{display:flex;align-items:center;gap:8px}
+.acc-pill{font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-weight:700}
+.acc-pill.linked{border-color:var(--ok);color:var(--ok)}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:18px}
 main{max-width:900px;margin:auto;padding:0 20px}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
-.hero{text-align:center;padding:24px 0 18px}
+.hero{text-align:center;padding:22px 0 18px}
 .hero h1{font-size:clamp(24px,5vw,36px);margin-bottom:8px}
 .hero p{color:var(--muted)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
 .row{display:flex;gap:8px}
-input[type=text],input[type=password],select{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;outline:none;min-width:0}
-input:focus,select:focus{border-color:var(--accent)}
-.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:0 22px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+input[type=text],input[type=password],select,textarea{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;outline:none;min-width:0;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
 .btn.ghost{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:var(--err)}
 .btn:disabled{opacity:.6;cursor:wait}
 .opts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
 .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -33,8 +37,8 @@ input:focus,select:focus{border-color:var(--accent)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
 .chip{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
 .chip.on{border-color:var(--accent);color:var(--accent);font-weight:700}
-#msg{margin-top:12px;font-size:14px;min-height:20px}
-#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
+#msg,#accMsg{margin-top:12px;font-size:14px;min-height:20px}
+#msg.err,#accMsg.err{color:var(--err)}#msg.ok,#accMsg.ok{color:var(--ok)}
 .picker{display:grid;gap:8px;margin-top:12px}
 .picker button{display:flex;justify-content:space-between;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
 .results{display:grid;gap:10px;margin-top:14px}
@@ -46,7 +50,7 @@ input:focus,select:focus{border-color:var(--accent)}
 .res-dl{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0}
 details.set{margin-top:16px;color:var(--muted);font-size:13px}
 details.set summary{cursor:pointer}
-details.set input{margin-top:8px;direction:ltr;text-align:left}
+details.set input{margin-top:8px;direction:ltr;text-align:left;width:100%}
 .note{margin-top:20px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8}
 .dl-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
 .dl-head h2{font-size:20px}
@@ -60,24 +64,32 @@ details.set input{margin-top:8px;direction:ltr;text-align:left}
 .item.done .prog i{background:var(--ok)}.item.fail .prog i{background:var(--err)}
 .item a,.item button.x{font-size:12px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:none;margin-inline-start:8px}
 .empty{color:var(--muted);text-align:center;padding:28px 14px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-/* bottom nav bar */
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;margin-bottom:14px}
+.steps-list{color:var(--muted);font-size:13.5px;line-height:1.9;padding-inline-start:18px;margin-bottom:14px}
+.acc-textarea{width:100%;min-height:130px;direction:ltr;text-align:left;font-size:12.5px;resize:vertical}
+.acc-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 #bottomNav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.12);z-index:20;padding-bottom:env(safe-area-inset-bottom,0)}
-.nav-inner{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:auto}
-.nav-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;background:none;border:0;color:var(--muted);font-size:15px;font-weight:700;cursor:pointer;position:relative;transition:.2s}
+.nav-inner{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:900px;margin:auto}
+.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;background:none;border:0;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;position:relative;transition:.2s}
+.nav-btn .ico{font-size:17px;line-height:1}
 .nav-btn.active{color:var(--accent)}
-.nav-btn.active::after{content:"";position:absolute;top:0;inset-inline:20%;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.badge{background:var(--accent);color:#fff;font-size:11px;padding:2px 7px;border-radius:99px}
+.nav-btn.active::after{content:"";position:absolute;top:0;inset-inline:18%;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.badge{position:absolute;top:6px;inset-inline-start:54%;background:var(--accent);color:#fff;font-size:10px;padding:1px 6px;border-radius:99px}
+.dot-ok{position:absolute;top:8px;inset-inline-start:56%;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
+.dot-ok.show{display:block}
 @media(max-width:520px){.res-thumb{width:92px;height:56px}.res-dl{padding:8px 10px;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">SNABTOB</div>
-  <div><button class="icon-btn" id="theme" title="الوضع">🌙</button></div>
+  <div class="head-actions">
+    <button class="acc-pill" id="accPill" type="button">حساب غير مربوط</button>
+    <button class="icon-btn" id="theme" title="الوضع">🌙</button>
+  </div>
 </header>
 
 <main>
-  <!-- تبويب البحث -->
   <section class="tab-panel active" id="panel-search">
     <div class="hero">
       <h1>SNABTOB</h1>
@@ -112,7 +124,6 @@ details.set input{margin-top:8px;direction:ltr;text-align:left}
     <p class="note">حمّل فقط المحتوى الذي تملكه أو المسموح لك بتحميله، والتزم بشروط كل منصة وحقوق صاحب المحتوى.</p>
   </section>
 
-  <!-- تبويب عمليات التنزيل -->
   <section class="tab-panel" id="panel-downloads">
     <div class="dl-head">
       <h2>عمليات التنزيل</h2>
@@ -120,18 +131,51 @@ details.set input{margin-top:8px;direction:ltr;text-align:left}
     </div>
     <div id="list"></div>
   </section>
-</main>
 
-<nav id="bottomNav" aria-label="التنقل السفلي">
+  <section class="tab-panel" id="panel-account">
+    <div class="hero">
+      <h1>ربط حساب جوجل / يوتيوب</h1>
+      <p>اربط حسابك لتجاوز تحقق يوتيوب والتحميل بأعلى جودة بدون قيود</p>
+    </div>
+
+    <div class="box">
+      <a class="google-btn" href="https://accounts.google.com/ServiceLogin?service=youtube&continue=https://www.youtube.com/" target="_blank" rel="noopener">
+        <span>🔐</span>
+        <span>1. فتح تسجيل الدخول بحساب Google / YouTube</span>
+      </a>
+
+      <ol class="steps-list">
+        <li>اضغط على الزر أعلاه وسجّل الدخول بحسابك في جوجل (يُفضّل حساب ثانوي).</li>
+        <li>افتح إضافة <b>Cookie-Editor</b> داخل تبويب يوتيوب واضغط <b>Export</b> ← <b>Netscape</b> (أو <b>JSON</b>).</li>
+        <li>الصق الجلسة المنسوخة في المربع بالأسفل واضغط <b>حفظ وربط الحساب</b> (تُحفظ في متصفحك فقط).</li>
+      </ol>
+
+      <textarea class="acc-textarea" id="accCookies" placeholder="# Netscape HTTP Cookie File ... الصق بيانات جلسة الحساب هنا"></textarea>
+
+      <div class="acc-btns">
+        <button class="btn" id="saveAcc" type="button">حفظ وربط الحساب</button>
+        <button class="btn ghost" id="pasteAcc" type="button">لصق من الحافظة</button>
+        <button class="btn danger" id="unlinkAcc" type="button" style="display:none;margin-inline-start:auto">إلغاء الربط</button>
+      </div>
+      <div id="accMsg"></div>
+    </div>
+  </section>
+  </main>
+  <nav id="bottomNav" aria-label="التنقل السفلي">
   <div class="nav-inner">
     <button class="nav-btn active" id="navSearch" data-tab="search" type="button">
-      <span>🔍</span>
+      <span class="ico">🔍</span>
       <span>البحث</span>
     </button>
     <button class="nav-btn" id="navDownloads" data-tab="downloads" type="button">
-      <span>⬇</span>
+      <span class="ico">⬇</span>
       <span>عمليات التنزيل</span>
       <span class="badge" id="cnt">0</span>
+    </button>
+    <button class="nav-btn" id="navAccount" data-tab="account" type="button">
+      <span class="ico">👤</span>
+      <span>ربط حساب</span>
+      <span class="dot-ok" id="accDot"></span>
     </button>
   </div>
 </nav>
@@ -143,24 +187,56 @@ const store={
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 
-// Theme
 const root=document.documentElement;
 function setTheme(t){root.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀️':'🌙';store.set('theme',t)}
 setTheme(store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 
-// Bottom navigation tabs
 function switchTab(tab){
-  const isSearch=tab==='search';
-  $('#panel-search').classList.toggle('active',isSearch);
-  $('#panel-downloads').classList.toggle('active',!isSearch);
-  $('#navSearch').classList.toggle('active',isSearch);
-  $('#navDownloads').classList.toggle('active',!isSearch);
+  $('#panel-search').classList.toggle('active',tab==='search');
+  $('#panel-downloads').classList.toggle('active',tab==='downloads');
+  $('#panel-account').classList.toggle('active',tab==='account');
+  $('#navSearch').classList.toggle('active',tab==='search');
+  $('#navDownloads').classList.toggle('active',tab==='downloads');
+  $('#navAccount').classList.toggle('active',tab==='account');
 }
 $('#navSearch').onclick=()=>switchTab('search');
 $('#navDownloads').onclick=()=>switchTab('downloads');
+$('#navAccount').onclick=()=>switchTab('account');
+$('#accPill').onclick=()=>switchTab('account');
 
-// Platforms
+function refreshAccountUI(){
+  const saved=(store.get('userCookies','')||'').trim();
+  const linked=saved.length>20;
+  $('#accPill').textContent=linked?'حساب مربوط ✓':'حساب غير مربوط';
+  $('#accPill').classList.toggle('linked',linked);
+  $('#accDot').classList.toggle('show',linked);
+  $('#unlinkAcc').style.display=linked?'':'none';
+  if(linked&&!$('#accCookies').value)$('#accCookies').value=saved;
+}
+function sayAcc(t,c=''){const m=$('#accMsg');m.textContent=t;m.className=c}
+
+$('#pasteAcc').onclick=async()=>{
+  try{$('#accCookies').value=await navigator.clipboard.readText();sayAcc('تم اللصق، اضغط الآن على «حفظ وربط الحساب»','ok')}
+  catch(e){sayAcc('الصق النص يدويًا داخل المربع أعلاه','err')}
+};
+$('#saveAcc').onclick=()=>{
+  const val=$('#accCookies').value.trim();
+  if(!val||(!val.includes('youtube.com')&&!val.includes('SID'))){
+    return sayAcc('يرجى لصق بيانات كوكيز يوتيوب الصحيحة (Netscape أو JSON)','err');
+  }
+  store.set('userCookies',val);
+  refreshAccountUI();
+  sayAcc('تم ربط الحساب بنجاح ✓ يمكنك الآن البحث والتحميل بحرية','ok');
+};
+$('#unlinkAcc').onclick=()=>{
+  store.set('userCookies','');
+  $('#accCookies').value='';
+  refreshAccountUI();
+  sayAcc('تم إلغاء ربط الحساب','');
+};
+refreshAccountUI();
+
 const PLAT=[['YouTube',/youtu\.?be/],['TikTok',/tiktok/],['Instagram',/instagram/],['Facebook',/facebook|fb\.watch/],['Twitter / X',/twitter|x\.com/],['Snapchat',/snapchat/],['Pinterest',/pinterest|pin\.it/],['Reddit',/reddit/],['Vimeo',/vimeo/],['SoundCloud',/soundcloud/]];
 const detect=u=>(PLAT.find(p=>p[1].test(u))||[])[0];
 const looksLikeUrl=v=>/^https?:\/\/\S+\.\S+/i.test(v)||/^(www\.|youtu\.?be\/|vm\.tiktok\.com\/|vt\.tiktok\.com\/|fb\.watch\/|pin\.it\/)/i.test(v);
@@ -177,13 +253,11 @@ function chips(u){
 chips('');
 $('#url').addEventListener('input',e=>chips(e.target.value));
 
-// Settings
 $('#api').value=store.get('api',location.protocol.startsWith('http')?location.origin+'/':'');
 $('#api').onchange=e=>store.set('api',e.target.value.trim());
 $('#code').value=store.get('code','');
 $('#code').onchange=e=>store.set('code',e.target.value.trim());
 
-// Mode
 let mode='auto';
 $('#mode').onclick=e=>{
   const b=e.target.closest('button');
@@ -193,14 +267,12 @@ $('#mode').onclick=e=>{
   $('#q').style.display=mode==='audio'?'none':'';
 };
 
-// Paste
 $('#paste').onclick=async()=>{
   try{const t=await navigator.clipboard.readText();$('#url').value=t;chips(t)}
   catch(e){say('اسمح بالوصول للحافظة أو اكتب/الصق يدويًا','err')}
 };
 function say(t,c=''){const m=$('#msg');m.textContent=t;m.className=c}
 
-// Downloads list
 let items=store.get('items',[]).map(i=>i.state==='run'?{...i,state:'fail',text:'توقف'}:i);
 function render(){
   $('#cnt').textContent=items.length;
@@ -217,14 +289,14 @@ $('#list').onclick=e=>{const b=e.target.closest('.x');if(!b)return;items=items.f
 $('#clearDone').onclick=()=>{items=[];render()};
 render();
 
-// API call
 async function sendQuery(payload){
   let base=($('#api').value||'').trim();
   if(!base)throw new Error('أدخل رابط الخادم في الإعدادات');
+  const fullPayload={...payload,userCookies:(store.get('userCookies','')||'').trim()};
   const r=await fetch(base,{
     method:'POST',
     headers:{'Accept':'application/json','Content-Type':'application/json','X-Access-Code':($('#code').value||'').trim()},
-    body:JSON.stringify(payload)
+    body:JSON.stringify(fullPayload)
   });
   if(r.status===401){document.querySelector('details.set').open=true;throw new Error('الموقع محمي: أدخل رمز الدخول من الإعدادات');}
   const d=await r.json().catch(()=>({}));
@@ -233,7 +305,6 @@ async function sendQuery(payload){
   return d;
 }
 
-// Download with progress
 async function startDownload(link,name){
   const it={id:Date.now()+Math.random(),name,state:'run',pct:0,text:'جارٍ التنزيل...',link};
   items.unshift(it);render();switchTab('downloads');
@@ -289,7 +360,6 @@ function renderSearchResults(list){
 }
 const safeFile=s=>String(s||'').replace(/[\\/:*?"<>|\r\n]+/g,' ').trim().slice(0,100);
 
-// Main action
 $('#go').onclick=async()=>{
   const raw=$('#url').value.trim();
   $('#picker').innerHTML='';
@@ -321,5 +391,4 @@ $('#go').onclick=async()=>{
 $('#url').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 </script>
 </body>
-  </html>
-  
+</html>
