@@ -1,16 +1,9 @@
 """
 خادم تحميل الفيديوهات والبحث - SNABTOB
 يعمل مع صفحة index.html
-
-التثبيت:
-    pip install flask yt-dlp
-    (اختياري لكن مفضّل) تثبيت ffmpeg لدمج الصوت والفيديو وتحويل mp3
-
-التشغيل:
-    python app.py
-ثم افتح:  http://localhost:8000
 """
 import base64
+import json
 import os
 import re
 import shutil
@@ -32,32 +25,72 @@ MAX_MINUTES = 60                # أقصى مدة فيديو مسموحة (0 = �
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
-# إعدادات من متغيرات البيئة على الاستضافة
-ACCESS_CODE = os.environ.get("ACCESS_CODE", "")          # رمز دخول (اتركه فارغًا لموقع عام)
-RATE_MAX = int(os.environ.get("RATE_MAX", "15"))         # أقصى طلبات لكل زائر
-RATE_WINDOW = 600                                        # خلال 10 دقائق
-COOKIES_FILE = os.environ.get("COOKIES_FILE", "")        # مسار ملف cookies.txt
-COOKIES_B64 = os.environ.get("COOKIES_B64", "")          # محتوى cookies.txt مشفر Base64 (اختياري)
+ACCESS_CODE = os.environ.get("ACCESS_CODE", "")
+RATE_MAX = int(os.environ.get("RATE_MAX", "15"))
+RATE_WINDOW = 600
+COOKIES_FILE = os.environ.get("COOKIES_FILE", "")
+COOKIES_B64 = os.environ.get("COOKIES_B64", "")
 HITS = {}
-FILES = {}                      # id -> (path, download_name)
+FILES = {}
 
 
-def resolve_cookies_path():
+def json_cookies_to_netscape(raw_text):
+    """يحول كوكيز JSON (مثل Cookie-Editor JSON) إلى صيغة Netscape تلقائيًا"""
+    text = (raw_text or "").strip()
+    if not text:
+        return ""
+    if text.startswith("# Netscape") or "\t" in text:
+        return text
+    if text.startswith("[") or text.startswith("{"):
+        try:
+            data = json.loads(text)
+            if isinstance(data, dict) and "cookies" in data:
+                data = data["cookies"]
+            if not isinstance(data, list):
+                return ""
+            lines = ["# Netscape HTTP Cookie File"]
+            for c in data:
+                domain = str(c.get("domain") or "").strip()
+                if not domain:
+                    continue
+                flag = "TRUE" if domain.startswith(".") else "FALSE"
+                path = str(c.get("path") or "/")
+                secure = "TRUE" if c.get("secure") else "FALSE"
+                exp = int(c.get("expirationDate") or c.get("expiry") or 1893456000)
+                name = str(c.get("name") or "")
+                val = str(c.get("value") or "")
+                if name:
+                    lines.append(f"{domain}\t{flag}\t{path}\t{secure}\t{exp}\t{name}\t{val}")
+            return "\n".join(lines) + "\n" if len(lines) > 1 else ""
+        except Exception:
+            return ""
+    return ""
+
+
+def prepare_request_cookies(user_cookies_text):
+    """ينشئ ملف كوكيز مؤقت خاص بالطلب إذا أرسل المستخدم كوكيز حسابه، وإلا يستخدم كوكيز الخادم"""
+    netscape_txt = json_cookies_to_netscape(user_cookies_text)
+    if netscape_txt:
+        cpath = os.path.join(TMP, f"uc_{uuid.uuid4().hex}.txt")
+        with open(cpath, "w", encoding="utf-8") as f:
+            f.write(netscape_txt)
+        return cpath, True
+
     if COOKIES_FILE and os.path.exists(COOKIES_FILE):
-        return COOKIES_FILE
+        return COOKIES_FILE, False
     local_cookies = os.path.join(HERE, "cookies.txt")
     if os.path.exists(local_cookies):
-        return local_cookies
+        return local_cookies, False
     if COOKIES_B64:
         b64_path = os.path.join(TMP, "env_cookies.txt")
         try:
             if not os.path.exists(b64_path):
                 with open(b64_path, "wb") as f:
                     f.write(base64.b64decode(COOKIES_B64))
-            return b64_path
+            return b64_path, False
         except Exception:
             pass
-    return None
+    return None, False
 
 
 def too_many(ip):
@@ -199,29 +232,25 @@ def resolve():
     query_or_url = str(data.get("url") or data.get("query") or "").strip()
     mode = "audio" if data.get("downloadMode") == "audio" else "auto"
     quality = str(data.get("videoQuality", "720"))
+    user_cookies = str(data.get("userCookies") or "").strip()
     if quality != "max" and not quality.isdigit():
         quality = "720"
 
     if not query_or_url:
         return jsonify(status="error", error={"code": "اكتب كلمة بحث أو الصق رابطًا"}), 400
 
-    cookie_path = resolve_cookies_path()
+    cookie_path, is_temp_cookie = prepare_request_cookies(user_cookies)
     is_url = bool(re.match(r"^https?://\S+\.\S+", query_or_url, re.IGNORECASE))
 
-    # إذا لم يكن رابطًا: ابحث في يوتيوب وأعد قائمة النتائج
-    if not is_url:
-        try:
+    try:
+        if not is_url:
             items = search_youtube(query_or_url, limit=8, cookie_path=cookie_path)
             if not items:
                 return jsonify(status="error", error={"code": "لم يتم العثور على نتائج مطابقة"}), 404
             return jsonify(status="search", results=items)
-        except Exception as e:
-            msg = str(e).replace("ERROR: ", "")[:200]
-            return jsonify(status="error", error={"code": msg or "تعذر تنفيذ البحث"}), 400
 
-    fid = uuid.uuid4().hex
-    outtmpl = os.path.join(TMP, fid + ".%(ext)s")
-    try:
+        fid = uuid.uuid4().hex
+        outtmpl = os.path.join(TMP, fid + ".%(ext)s")
         opts = build_opts(mode, quality, outtmpl, cookie_path=cookie_path)
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(query_or_url, download=False)
@@ -235,8 +264,14 @@ def resolve():
     except Exception as e:
         msg = str(e).replace("ERROR: ", "")
         if "confirm you’re not a bot" in msg or "confirm you're not a bot" in msg or "Sign in to confirm" in msg:
-            msg = "يوتيوب يطلب تأكيد الحساب على الخادم. أضف ملف cookies.txt ثم أعد المحاولة."
+            msg = "يوتيوب يطلب تسجيل الدخول. افتح تبويب «ربط حساب» في الأسفل واربط حسابك أولاً."
         return jsonify(status="error", error={"code": msg[:220] or "تعذر استخراج الفيديو"}), 400
+    finally:
+        if is_temp_cookie and cookie_path and os.path.exists(cookie_path):
+            try:
+                os.remove(cookie_path)
+            except OSError:
+                pass
 
     found = [f for f in os.listdir(TMP) if f.startswith(fid + ".")]
     if not found:
@@ -257,8 +292,5 @@ def get_file(fid):
 
 
 if __name__ == "__main__":
-    print("ffmpeg:", "موجود ✓" if HAS_FFMPEG else "غير موجود (سيتم استخدام صيغ جاهزة بدون دمج)")
-    print("cookies:", "مفعّل ✓" if resolve_cookies_path() else "غير موجود")
     port = int(os.environ.get("PORT", 8000))
     app.run(host="0.0.0.0", port=port, threaded=True)
-                      
